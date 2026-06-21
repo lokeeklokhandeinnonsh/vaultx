@@ -1,7 +1,10 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
 
-export async function POST(request: Request, { params }: { params: { vaultId: string } }) {
+export async function POST(
+  request: Request,
+  { params }: { params: Promise<{ vaultId: string }> }
+) {
   try {
     const { user_id, encrypted_vault_key, role } = await request.json();
     const { vaultId } = await params;
