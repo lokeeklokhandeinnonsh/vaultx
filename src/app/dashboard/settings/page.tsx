@@ -67,7 +67,11 @@ export default function SettingsPage() {
         }
       }
 
-      const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp' });
+      const { data, error } = await supabase.auth.mfa.enroll({ 
+        factorType: 'totp',
+        issuer: 'VaultX',
+        friendlyName: 'VaultX Account'
+      });
       if (error) throw error;
 
       setFactorId(data.id);
