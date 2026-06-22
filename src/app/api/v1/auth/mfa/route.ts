@@ -9,6 +9,7 @@ export async function POST(request: Request) {
     if (action === 'enroll') {
       const { data, error } = await supabase.auth.mfa.enroll({
         factorType: 'totp',
+        issuer: 'VaultX'
       });
       if (error) throw error;
       return NextResponse.json({ factor: data });

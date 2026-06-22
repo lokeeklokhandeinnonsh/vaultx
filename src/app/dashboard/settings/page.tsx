@@ -58,6 +58,15 @@ export default function SettingsPage() {
     setEnrolling(true);
     setError('');
     try {
+      // First, clean up any existing unverified factors
+      const { data: factorsData, error: factorsError } = await supabase.auth.mfa.listFactors();
+      if (!factorsError && factorsData?.totp) {
+        const unverifiedFactors = factorsData.totp.filter(f => f.status === 'unverified');
+        for (const factor of unverifiedFactors) {
+          await supabase.auth.mfa.unenroll({ factorId: factor.id });
+        }
+      }
+
       const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp' });
       if (error) throw error;
 
